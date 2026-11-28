@@ -1,28 +1,28 @@
 <?php
-include_once("auth.php");
-$errores = handle_login();
-$title = $title ?? "sushi";
+$title = $title ?? "Inicio";
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title><?= $title ?></title>
-	<link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
-	<link rel="stylesheet" href="./css/styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $title ?></title>
+    <link rel="stylesheet" href="./bootstrap/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
 </head>
+
 <body>
     <header class="container-fluid align-items-center bg-dark">
         <div class="container">
             <div class="d-flex justify-content-between pt-3">
                 <h1>
                     <a href="./index.php" class="text-decoration-none text-light">
-                        <?= $title ?? "Sushi"; ?>
+                        <?= $title ?>
                     </a>
                 </h1>
-                <?php if(!isset($_SESSION["user"])): ?>
-                    <form action="#" method="post" class="d-flex align-items-center justify-content-center gap-2" >
+                <?php if (!isset($_SESSION["user"])): ?>
+                    <form action="#" method="post" class="d-flex align-items-center justify-content-center gap-2">
                         <input type="text" name="name" placeholder="Nombre" class="form-control-sm">
                         <input type="text" name="password" placeholder="Contraseña" class="form-control-sm">
                         <?php if (!empty($errores)): ?>
@@ -40,11 +40,11 @@ $title = $title ?? "sushi";
                 <?php endif; ?>
             </div>
             <nav class="navbar mt-3">
-                <a class="text-decoration-none text-light nav-item" href="./index.php">Inicio</a>
-                <a class="text-decoration-none text-light nav-item" href="./perfil.php">Perfil</a>
-                <a class="text-decoration-none text-light nav-item" href="./gestion_pedidos.php">Gestión de pedidos</a>
-                <a class="text-decoration-none text-light nav-item" href="./gestion_carta.php">Gestión de carta</a>
-                <a class="text-decoration-none text-light nav-item" href="./mejores_clientes.php">Mejores clientes</a>
+                <a class="text-decoration-none text-light nav-item" href="/index.php">Inicio</a>
+                <a class="text-decoration-none text-light nav-item" href="/perfil.php">Perfil</a>
+                <a class="text-decoration-none text-light nav-item" href="/gestion_pedidos.php">Gestión de pedidos</a>
+                <a class="text-decoration-none text-light nav-item" href="/gestion_carta.php">Gestión de carta</a>
+                <a class="text-decoration-none text-light nav-item" href="/mejores_clientes.php">Mejores clientes</a>
             </nav>
         </div>
     </header>
