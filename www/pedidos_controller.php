@@ -1,13 +1,40 @@
 <?php
 
-function addProducts() {
+function addProducts(): array
+{
     $productos_pedidos = $_POST["productos_pedidos"] ?? [];
-    $productos = getProductsByCategories();
-    $a = [];
-    // print_r($productos_pedidos);
-    foreach($productos as $key => $producto) {
-        $a = $producto["id"];
-        print_r($a);
+
+    if (!is_array($productos_pedidos)) {
+        return [];
     }
-    // return $id;
+
+    $productos = getProductsByCategories();
+    $productosPorId = [];
+
+    foreach ($productos as $producto) {
+        $productosPorId[$producto["id"]] = $producto;
+    }
+
+    $pedido = [];
+
+    foreach ($productos_pedidos as $idPedido => $cantidad) {
+        $idPedido = (int)$idPedido;
+        $cantidad = (int)$cantidad;
+
+        if (!array_key_exists($idPedido, $productosPorId) || $cantidad <= 0) {
+            continue;
+        }
+
+        $producto = $productosPorId[$idPedido];
+        $precio = (float)$producto["precio"];
+        $pedido[] = [
+            "id" => $producto["id"],
+            "nombre" => $producto["nombre"],
+            "cantidad" => $cantidad,
+            "precio" => $precio,
+            "subtotal" => $cantidad * $precio,
+        ];
+    }
+
+    return $pedido;
 }
