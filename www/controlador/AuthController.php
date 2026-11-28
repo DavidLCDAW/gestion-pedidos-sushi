@@ -1,0 +1,41 @@
+<?php
+require_once BASE_PATH . "/modelo/BddUser.php";
+
+class AuthController
+{
+    private static function is_logged()
+    {
+        return isset($_SESSION["user"]);
+    }
+
+    public static function handle_login(): ?string
+    {
+        $error = null;
+        if (!self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST") {
+            $name = trim($_POST["name"] ?? "");
+            $password = $_POST["password"] ?? "";
+            if (!empty($name) && !empty($password)) {
+                $users = BddUser::getUsers();
+                foreach ($users as $user) {
+                    if ($user->name === $name && $user->password === $password) {
+                        $_SESSION["user"] = ["name" => $user->name];
+                    }
+                }
+                if (!self::is_logged()) {
+                    $error = "Campos incorrectos";
+                }
+            } else {
+                $error = "Campos vacíos";
+            }
+        }
+        return $error;
+    }
+
+    public static function require_login()
+    {
+        if (!self::is_logged()) {
+            header("Location: index.php");
+            exit();
+        }
+    }
+}
