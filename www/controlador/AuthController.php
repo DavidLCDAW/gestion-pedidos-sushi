@@ -8,7 +8,7 @@ class AuthController
         return isset($_SESSION["user"]);
     }
 
-    public static function handle_login(): ?string
+    public static function handleLogin(): ?string
     {
         $error = null;
         if (!self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST") {
