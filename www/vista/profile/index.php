@@ -8,7 +8,7 @@
 
                 <div class="mb-3">
                     <label for="username" class="form-label">Nombre de usuario</label>
-                    <input value="<?= $_SESSION["user"]["name"] ?? "" ?>" type="text" class="form-control" id="username" name="username" autocomplete="username" required>
+                    <input value="<?= $_SESSION["user"]["name"] ?? "" ?>" type="text" class="form-control" id="username" name="name" autocomplete="username" required>
                 </div>
 
                 <div class="mb-3">
