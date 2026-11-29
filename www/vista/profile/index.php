@@ -15,6 +15,11 @@
                     <label for="password" class="form-label">Contraseña</label>
                     <input value="<?= $_SESSION["user"]["password"] ?? "" ?>" type="password" class="form-control" id="password" name="password" autocomplete="new-password" required>
                 </div>
+                <?php if (!isset($_SESSION["user"])): ?>
+                    <input type="hidden" name="register" value="1">
+                <?php else: ?>
+                    <input type="hidden" name="update" value="1">
+                <?php endif ?>
 
                 <button type="submit" class="btn btn-primary">Guardar cambios</button>
             </fieldset>

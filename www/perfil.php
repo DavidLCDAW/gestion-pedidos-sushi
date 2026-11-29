@@ -1,6 +1,10 @@
 <?php
 require_once __DIR__ . "/config.php";
 
-$controller->render("profile", ["title" => "Perfil"]);
+if (isset($_POST["register"])) {
+    $errores = AuthController::handleRegister();
+} else if (isset($_POST["update"])) {
+    $errores = AuthController::handleUpdate();
+}
 
-$errores = AuthController::handleRegister();
+$controller->render("profile", ["title" => "Perfil", "errores" => $errores]);
