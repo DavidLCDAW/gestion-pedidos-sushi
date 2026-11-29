@@ -3,19 +3,44 @@ require_once BASE_PATH . "/modelo/User.php";
 
 class BddUser
 {
+    private static function ruta(): string
+    {
+        return BASE_PATH . "/files/users.json";
+    }
+
+    private static function leer(): array
+    {
+        return json_decode(file_get_contents(self::ruta()), true) ?? [];
+    }
+
+    private static function escribir(array $datos): void
+    {
+        file_put_contents(
+            self::ruta(),
+            json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            LOCK_EX
+        );
+    }
+
+    private static function siguienteId(array $datos): int
+    {
+        $max = 0;
+        foreach ($datos as $dato) {
+            $max = max($max, (int)($dato["id"] ?? 0));
+        }
+        return $max + 1;
+    }
 
     public static function getUsers(): array
     {
-        $json = file_get_contents(BASE_PATH . "/files/users.json");
-        $datos = json_decode($json, true) ?? [];
         $users = [];
-        foreach ($datos as $dato) {
-            $users[] = new User($dato["name"], $dato["password"]);
+        foreach (self::leer() as $dato) {
+            $users[] = new User((int)$dato["id"], $dato["name"], $dato["password"]);
         }
         return $users;
     }
 
-    public static function addUser(string $name, string $password)
+    public static function addUser(string $name, string $password): ?string
     {
         foreach (self::getUsers() as $u) {
             if ($u->name === $name) {
@@ -23,14 +48,47 @@ class BddUser
             }
         }
 
-        $user = new User($name, $password);
+        $datos = self::leer();
+        $user  = new User(self::siguienteId($datos), $name, $password);
 
-        $ruta  = BASE_PATH . "/files/users.json";
-        $datos = json_decode(file_get_contents($ruta), true) ?? [];
+        $datos[] = [
+            "id" => $user->id,
+            "name" => $user->name,
+            "password" => $user->password,
+        ];
 
-        $datos[] = ["name" => $user->name, "password" => $user->password,];
+        self::escribir($datos);
+        return null;
+    }
 
-        file_put_contents($ruta, json_encode($datos, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX);
+    public static function updateUser(int $id, string $name, string $password): ?string
+    {
+        $datos = self::leer();
+
+        foreach ($datos as $dato) {
+            if ((int)$dato["id"] !== $id && $dato["name"] === $name) {
+                return "Ese usuario ya existe";
+            }
+        }
+
+        $encontrado = false;
+        foreach ($datos as $i => $dato) {
+            if ((int)$dato["id"] === $id) {
+                $datos[$i] = [
+                    "id" => $id,
+                    "name" => $name,
+                    "password" => $password,
+                ];
+                $encontrado = true;
+                break;
+            }
+        }
+
+        if (!$encontrado) {
+            return "Usuario no encontrado";
+        }
+
+        self::escribir($datos);
         return null;
     }
 }
