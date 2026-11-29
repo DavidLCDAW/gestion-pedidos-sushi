@@ -1,1 +1,23 @@
-<p>hpola</p>
+<section class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+        <h1 class="h3 mb-3">Mi perfil</h1>
+
+        <form action="#" method="post" class="p-4 border rounded shadow-sm">
+            <fieldset>
+                <legend class="h5 mb-3">Datos de acceso</legend>
+
+                <div class="mb-3">
+                    <label for="username" class="form-label">Nombre de usuario</label>
+                    <input value="<?= $_SESSION["user"]["name"] ?? "" ?>" type="text" class="form-control" id="username" name="username" autocomplete="username" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Contraseña</label>
+                    <input value="<?= $_SESSION["user"]["password"] ?? "" ?>" type="password" class="form-control" id="password" name="password" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </fieldset>
+        </form>
+    </div>
+</section>

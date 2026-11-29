@@ -18,7 +18,7 @@ class AuthController
                 $users = BddUser::getUsers();
                 foreach ($users as $user) {
                     if ($user->name === $name && $user->password === $password) {
-                        $_SESSION["user"] = ["name" => $user->name];
+                        $_SESSION["user"] = ["name" => $user->name, "password" => $user->password];
                     }
                 }
                 if (!self::is_logged()) {
