@@ -35,6 +35,14 @@ foreach ($products as $product) {
                                     <div class="mt-auto d-flex flex-column gap-2">
                                         <div>
                                             <p><?= $product->price ?>€</p>
+                                            <?php $alergenos = array_filter(array_map('trim', explode(',', $product->alergenos))); ?>
+                                            <?php if ($alergenos): ?>
+                                                <div class="d-flex flex-wrap gap-1">
+                                                    <?php foreach ($alergenos as $alergeno): ?>
+                                                        <span class="badge text-bg-warning"><?= htmlspecialchars($alergeno) ?></span>
+                                                    <?php endforeach; ?>
+                                                </div>
+                                            <?php endif; ?>
                                         </div>
                                         <input type="number" name="productos_pedidos[]" min=0 value="0" class="form-control">
                                     </div>
