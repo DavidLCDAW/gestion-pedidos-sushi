@@ -53,4 +53,5 @@ foreach ($products as $product) {
                 <?php endforeach ?>
             </div>
         <?php endforeach ?>
+        <button class="btn btn-primary mt-3" type="submit">Generar Pedido</button>
 </form>
