@@ -42,7 +42,7 @@ $title = $title ?? "Inicio";
             <nav class="navbar mt-3">
                 <a class="text-decoration-none text-light nav-item" href="/index.php">Inicio</a>
                 <a class="text-decoration-none text-light nav-item" href="/perfil.php">Perfil</a>
-                <a class="text-decoration-none text-light nav-item" href="/gestion_pedidos.php">Gestión de pedidos</a>
+                <a class="text-decoration-none text-light nav-item" href="/pedidos.php">Gestión de pedidos</a>
                 <a class="text-decoration-none text-light nav-item" href="/gestion_carta.php">Gestión de carta</a>
                 <a class="text-decoration-none text-light nav-item" href="/mejores_clientes.php">Mejores clientes</a>
             </nav>
