@@ -44,7 +44,8 @@ foreach ($products as $product) {
                                                 </div>
                                             <?php endif; ?>
                                         </div>
-                                        <input type="number" name="productos_pedidos[]" min=0 value="0" class="form-control">
+                                        <input type="number" name="productos_pedidos[<?= $product->id ?>]" min=0 value="0" class="form-control">
+                                        <input type="hidden" name="create_order">
                                     </div>
                                 </div>
                             </div>
