@@ -23,10 +23,11 @@ $title = $title ?? "Inicio";
                 </h1>
                 <?php if (!isset($_SESSION["user"])): ?>
                     <form action="#" method="post" class="d-flex align-items-center justify-content-center gap-2">
+                        <input type="hidden" name="login" value="1">
                         <input type="text" name="name" placeholder="Nombre" class="form-control-sm">
                         <input type="text" name="password" placeholder="Contraseña" class="form-control-sm">
-                        <?php if (!empty($errores)): ?>
-                            <small class="text-danger"><?= $errores ?></small>
+                        <?php if (!empty($loginErrores)): ?>
+                            <small class="text-danger"><?= $loginErrores ?></small>
                         <?php endif; ?>
                         <button type="submit" class="btn btn-outline-success">Entrar</button>
                     </form>

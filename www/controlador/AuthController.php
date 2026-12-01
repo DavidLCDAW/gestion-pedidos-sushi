@@ -11,7 +11,7 @@ class AuthController
     public static function handleLogin(): ?string
     {
         $error = null;
-        if (!self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST") {
+        if (!self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["login"])) {
             $name = trim($_POST["name"] ?? "");
             $password = $_POST["password"] ?? "";
             if (!empty($name) && !empty($password)) {
@@ -34,7 +34,7 @@ class AuthController
     public static function handleRegister(): ?string
     {
         $error = null;
-        if (!self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST") {
+        if (!self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["register"])) {
             $name = trim($_POST["name"] ?? "");
             $password = $_POST["password"] ?? "";
             if (!empty($name) && !empty($password)) {
@@ -49,7 +49,7 @@ class AuthController
     public static function handleUpdate(): ?string
     {
         $error = null;
-        if (self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST") {
+        if (self::is_logged() && $_SERVER["REQUEST_METHOD"] === "POST" && isset($_POST["update"])) {
             $name = trim($_POST["name"] ?? "");
             $password = $_POST["password"] ?? "";
             if (!empty($name) && !empty($password)) {

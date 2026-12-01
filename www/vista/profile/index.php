@@ -6,6 +6,10 @@
             <fieldset>
                 <legend class="h5 mb-3">Datos de acceso</legend>
 
+                <?php if (!empty($errores)): ?>
+                    <div class="alert alert-danger"><?= htmlspecialchars($errores) ?></div>
+                <?php endif; ?>
+
                 <div class="mb-3">
                     <label for="username" class="form-label">Nombre de usuario</label>
                     <input value="<?= $_SESSION["user"]["name"] ?? "" ?>" type="text" class="form-control" id="username" name="name" autocomplete="username" required>

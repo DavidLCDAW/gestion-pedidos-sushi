@@ -1,17 +1,17 @@
 [
-    {
-        "id": 1,
-        "name": "david",
-        "password": "1234"
-    },
-    {
-        "id": 2,
-        "name": "juan",
-        "password": "5678"
-    },
-    {
-        "id": 3,
-        "name": "carl",
-        "password": "1234"
-    }
+  {
+    "id": 1,
+    "name": "david",
+    "password": "1234"
+  },
+  {
+    "id": 2,
+    "name": "juan",
+    "password": "5678"
+  },
+  {
+    "id": 3,
+    "name": "carl",
+    "password": "1234"
+  }
 ]
