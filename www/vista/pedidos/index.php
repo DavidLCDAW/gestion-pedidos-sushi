@@ -1,5 +1,6 @@
 <?php
 $products = $products ?? [];
+$errores  = $errores ?? "";
 
 $categories = [];
 
@@ -11,6 +12,10 @@ foreach ($products as $product) {
 
 
 ?>
+
+<?php if (!empty($errores)): ?>
+    <div class="alert alert-danger"><?= htmlspecialchars($errores) ?></div>
+<?php endif; ?>
 
 <form action="#" method="post">
 
