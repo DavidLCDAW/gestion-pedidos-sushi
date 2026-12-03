@@ -29,4 +29,57 @@ class BddProducto
         fclose($file);
         return $productos;
     }
+
+    public static function getGroupedByCategory(): array
+    {
+        $grouped = [];
+
+        foreach (self::getProducts() as $producto) {
+            $grouped[$producto->category][] = $producto;
+        }
+
+        return $grouped;
+    }
+
+    public static function updateProducts(array $productos): ?string
+    {
+        $file = fopen(self::ruta(), "r");
+        if ($file === false) {
+            return "No se pudo abrir el menú";
+        }
+
+        $filas = [];
+        while (($fila = fgetcsv($file, separator: "\t", escape: "\\")) !== false) {
+            $filas[] = array_pad($fila, 5, "");
+        }
+        fclose($file);
+
+        foreach ($productos as $id => $datos) {
+            $indice = (int)$id - 1;
+
+            if (!isset($filas[$indice])) {
+                return "Producto no encontrado";
+            }
+
+            $filas[$indice] = [
+                $datos["category"],
+                $datos["name"],
+                $datos["price"],
+                $datos["image"],
+                $datos["alergenos"],
+            ];
+        }
+
+        $file = fopen(self::ruta(), "w");
+        if ($file === false) {
+            return "No se pudo guardar el menú";
+        }
+
+        foreach ($filas as $fila) {
+            fputcsv($file, $fila, "\t", '"', "\\");
+        }
+        fclose($file);
+
+        return null;
+    }
 }

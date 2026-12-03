@@ -7,7 +7,6 @@ AuthController::require_login();
 
 $pedido = PedidoController::handleCrearPedido();
 
-$products = ProductoController::handleGetProducts();
+$grouped = ProductoController::handleGetGroupedProducts();
 
-
-$controller->render("pedidos", ["title" => "Pedidos", "products" => $products, "errores" => $pedido]);
+$controller->render("pedidos", ["title" => "Pedidos", "grouped" => $grouped, "errores" => $pedido]);

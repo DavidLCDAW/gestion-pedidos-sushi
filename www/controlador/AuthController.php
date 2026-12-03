@@ -75,14 +75,15 @@ class AuthController
 
     public static function is_admin(): bool
     {
-
-        $user = $_SESSION["user"]["rol"];
-        return $user === "administrador" ? true : false;
+        return ($_SESSION["user"]["rol"] ?? null) === "administrador";
     }
 
     public static function require_admin()
     {
+        self::require_login();
+
         if (!self::is_admin()) {
+            http_response_code(403);
             exit("Acceso denegado");
         }
     }

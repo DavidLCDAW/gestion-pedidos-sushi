@@ -35,7 +35,7 @@ class BddUser
     {
         $users = [];
         foreach (self::leer() as $dato) {
-            $users[] = new User((int)$dato["id"], $dato["name"], $dato["password"], $dato["rol"]);
+            $users[] = new User((int)$dato["id"], $dato["name"], $dato["password"], $dato["rol"] ?? "cliente");
         }
         return $users;
     }
@@ -79,6 +79,7 @@ class BddUser
                     "id" => $id,
                     "name" => $name,
                     "password" => $password,
+                    "rol" => $dato["rol"] ?? "cliente",
                 ];
                 $encontrado = true;
                 break;
