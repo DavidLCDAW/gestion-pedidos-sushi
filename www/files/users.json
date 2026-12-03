@@ -2,16 +2,25 @@
   {
     "id": 1,
     "name": "david",
-    "password": "1234"
+    "password": "1234",
+    "rol": "administrador"
   },
   {
     "id": 2,
     "name": "juan",
-    "password": "5678"
+    "password": "1234",
+    "rol": "cliente"
   },
   {
     "id": 3,
     "name": "carl",
-    "password": "1234"
+    "password": "1234",
+    "rol": "cliente"
+  },
+  {
+    "id": 4,
+    "name": "sylas",
+    "password": "1234",
+    "rol": "administrador"
   }
 ]

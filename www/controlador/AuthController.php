@@ -18,7 +18,7 @@ class AuthController
                 $users = BddUser::getUsers();
                 foreach ($users as $user) {
                     if ($user->name === $name && $user->password === $password) {
-                        $_SESSION["user"] = ["id" => $user->id, "name" => $user->name, "password" => $user->password];
+                        $_SESSION["user"] = ["id" => $user->id, "name" => $user->name, "password" => $user->password, "rol" => $user->rol];
                     }
                 }
                 if (!self::is_logged()) {
@@ -70,6 +70,20 @@ class AuthController
         if (!self::is_logged()) {
             header("Location: index.php");
             exit();
+        }
+    }
+
+    public static function is_admin(): bool
+    {
+
+        $user = $_SESSION["user"]["rol"];
+        return $user === "administrador" ? true : false;
+    }
+
+    public static function require_admin()
+    {
+        if (!self::is_admin()) {
+            exit("Acceso denegado");
         }
     }
 }

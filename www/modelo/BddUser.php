@@ -35,12 +35,12 @@ class BddUser
     {
         $users = [];
         foreach (self::leer() as $dato) {
-            $users[] = new User((int)$dato["id"], $dato["name"], $dato["password"]);
+            $users[] = new User((int)$dato["id"], $dato["name"], $dato["password"], $dato["rol"]);
         }
         return $users;
     }
 
-    public static function addUser(string $name, string $password): ?string
+    public static function addUser(string $name, string $password, string $rol = "cliente"): ?string
     {
         foreach (self::getUsers() as $u) {
             if ($u->name === $name) {
@@ -49,12 +49,13 @@ class BddUser
         }
 
         $datos = self::leer();
-        $user  = new User(self::siguienteId($datos), $name, $password);
+        $user  = new User(self::siguienteId($datos), $name, $password, $rol);
 
         $datos[] = [
             "id" => $user->id,
             "name" => $user->name,
             "password" => $user->password,
+            "rol" => $user->rol
         ];
 
         self::escribir($datos);
