@@ -28,7 +28,7 @@ class PedidoController
             }
         }
 
-        $error = BddPedido::addPedido($_SESSION["user"]["name"], $cantidadTotal);
+        $error = BddPedido::addPedido($_SESSION["user"]["name"], $cantidadTotal, $importe);
         if ($error !== null) {
             return $error;
         }
@@ -41,5 +41,10 @@ class PedidoController
 
         header("Location: /ticket.php");
         exit;
+    }
+
+    public static function handleGetMejoresClientes(): array
+    {
+        return BddPedido::getMejoresClientes();
     }
 }
