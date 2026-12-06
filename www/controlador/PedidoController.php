@@ -2,13 +2,18 @@
 require_once BASE_PATH . "/modelo/BddPedido.php";
 require_once BASE_PATH . "/modelo/BddProducto.php";
 
+/**
+ * Controlador con la lógica relacionada con los pedidos
+ */
 class PedidoController
 {
     /**
      * Método estático para crear un pedido
-     * guarda informacion en el csv
-     * además redirige al usuario con la información de la
-     * factura
+     * calcula la cantidad total y el importe de los productos enviados,
+     * guarda la información en el csv y redirige al usuario
+     * con la información de la factura
+     *
+     * @return string|null Mensaje de error o null si no se está creando un pedido
      */
     public static function handleCrearPedido(): ?string
     {
@@ -43,6 +48,12 @@ class PedidoController
         exit;
     }
 
+    /**
+     * Devuelve el gasto total por cliente,
+     * ordenado de mayor a menor
+     *
+     * @return array<string, float> Gasto total indexado por nombre de cliente
+     */
     public static function handleGetMejoresClientes(): array
     {
         return BddPedido::getMejoresClientes();

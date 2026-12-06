@@ -1,13 +1,27 @@
 <?php
 require_once BASE_PATH . "/modelo/Producto.php";
 
+/**
+ * Modelo de acceso a los productos guardados en menu.csv
+ */
 class BddProducto
 {
+    /**
+     * Devuelve la ruta absoluta del fichero del menú
+     *
+     * @return string Ruta del fichero menu.csv
+     */
     private static function ruta(): string
     {
         return BASE_PATH . "/files/menu.csv";
     }
 
+    /**
+     * Lee el menú y devuelve todos los productos
+     * asignando el id según la posición de cada fila
+     *
+     * @return Producto[] Lista de productos
+     */
     public static function getProducts(): array
     {
         $file = fopen(self::ruta(), "r");
@@ -30,6 +44,11 @@ class BddProducto
         return $productos;
     }
 
+    /**
+     * Devuelve los productos agrupados por categoría
+     *
+     * @return array<string, Producto[]> Productos indexados por categoría
+     */
     public static function getGroupedByCategory(): array
     {
         $grouped = [];
@@ -41,6 +60,13 @@ class BddProducto
         return $grouped;
     }
 
+    /**
+     * Reemplaza en el CSV los productos recibidos y reescribe el fichero
+     * usando el id como número de fila
+     *
+     * @param array $productos Productos nuevos indexados por id
+     * @return string|null Mensaje de error o null si se guardó correctamente
+     */
     public static function updateProducts(array $productos): ?string
     {
         $file = fopen(self::ruta(), "r");

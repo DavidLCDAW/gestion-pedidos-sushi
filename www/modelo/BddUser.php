@@ -1,18 +1,37 @@
 <?php
 require_once BASE_PATH . "/modelo/User.php";
 
+/**
+ * Modelo de acceso a los usuarios guardados en users.json
+ */
 class BddUser
 {
+    /**
+     * Devuelve la ruta absoluta del fichero de usuarios
+     *
+     * @return string Ruta del fichero users.json
+     */
     private static function ruta(): string
     {
         return BASE_PATH . "/files/users.json";
     }
 
+    /**
+     * Lee el fichero users.json y devuelve su contenido
+     *
+     * @return array Lista de usuarios leída del JSON
+     */
     private static function leer(): array
     {
         return json_decode(file_get_contents(self::ruta()), true) ?? [];
     }
 
+    /**
+     * Guarda el array de usuarios en users.json
+     *
+     * @param array $datos Usuarios que se van a guardar
+     * @return void
+     */
     private static function escribir(array $datos): void
     {
         file_put_contents(
@@ -22,6 +41,12 @@ class BddUser
         );
     }
 
+    /**
+     * Calcula el siguiente id disponible
+     *
+     * @param array $datos Usuarios existentes
+     * @return int Siguiente id libre
+     */
     private static function siguienteId(array $datos): int
     {
         $max = 0;
@@ -31,6 +56,11 @@ class BddUser
         return $max + 1;
     }
 
+    /**
+     * Devuelve todos los usuarios como objetos User
+     *
+     * @return User[] Lista de usuarios
+     */
     public static function getUsers(): array
     {
         $users = [];
@@ -40,6 +70,14 @@ class BddUser
         return $users;
     }
 
+    /**
+     * Crea un usuario nuevo con el rol indicado
+     *
+     * @param string $name Nombre de usuario
+     * @param string $password Contraseña del usuario
+     * @param string $rol Rol del usuario
+     * @return string|null Mensaje de error o null si se creó correctamente
+     */
     public static function addUser(string $name, string $password, string $rol = "cliente"): ?string
     {
         foreach (self::getUsers() as $u) {
@@ -62,6 +100,14 @@ class BddUser
         return null;
     }
 
+    /**
+     * Actualiza el nombre y la contraseña de un usuario conservando su rol
+     *
+     * @param int $id Identificador del usuario
+     * @param string $name Nuevo nombre de usuario
+     * @param string $password Nueva contraseña
+     * @return string|null Mensaje de error o null si se actualizó correctamente
+     */
     public static function updateUser(int $id, string $name, string $password): ?string
     {
         $datos = self::leer();
