@@ -1,13 +1,57 @@
 <?php
 $grouped = $grouped ?? [];
 $errores = $errores ?? "";
+$mostrarNuevo = $mostrarNuevo ?? false;
+$nuevoProducto = $nuevoProducto ?? [];
 ?>
 
 <?php if (!empty($errores)): ?>
     <div class="alert alert-danger"><?= htmlspecialchars($errores) ?></div>
 <?php endif; ?>
 
-<form action="#" method="post">
+<?php if ($mostrarNuevo): ?>
+    <section id="add-product" class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h2 class="h5 mb-3">Añadir producto</h2>
+
+            <form action="carta.php" method="post">
+                <input type="hidden" name="add_product" value="1">
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="nuevo_category">Categoría</label>
+                        <input type="text" class="form-control" id="nuevo_category" name="nuevo_producto[category]" value="<?= htmlspecialchars($nuevoProducto["category"] ?? "") ?>" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="nuevo_name">Nombre</label>
+                        <input type="text" class="form-control" id="nuevo_name" name="nuevo_producto[name]" value="<?= htmlspecialchars($nuevoProducto["name"] ?? "") ?>" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="nuevo_price">Precio (€)</label>
+                        <input type="number" step="0.01" min="0" class="form-control" id="nuevo_price" name="nuevo_producto[price]" value="<?= htmlspecialchars($nuevoProducto["price"] ?? "") ?>" required>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="nuevo_image">Imagen</label>
+                        <input type="text" class="form-control" id="nuevo_image" name="nuevo_producto[image]" value="<?= htmlspecialchars($nuevoProducto["image"] ?? "") ?>">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label" for="nuevo_alergenos">Alérgenos</label>
+                        <input type="text" class="form-control" id="nuevo_alergenos" name="nuevo_producto[alergenos]" value="<?= htmlspecialchars($nuevoProducto["alergenos"] ?? "") ?>">
+                    </div>
+                </div>
+
+                <button class="btn btn-success mt-3" type="submit">Añadir producto</button>
+                <a class="btn btn-secondary mt-3" href="carta.php">Cancelar</a>
+            </form>
+        </div>
+    </section>
+<?php endif; ?>
+
+<form action="carta.php" method="post">
     <input type="hidden" name="update_products" value="1">
 
     <?php foreach ($grouped as $category => $products): ?>
@@ -52,6 +96,16 @@ $errores = $errores ?? "";
                         </div>
                     </div>
                 <?php endforeach; ?>
+
+                <!-- Tarjeta para añadir un producto a esta categoría -->
+                <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+                    <a href="carta.php?add=1&amp;category=<?= urlencode($category) ?>#add-product" class="card h-100 shadow-sm text-decoration-none text-secondary">
+                        <div class="card-body d-flex flex-column align-items-center justify-content-center gap-2">
+                            <span class="display-4 lh-1">+</span>
+                            <span class="small">Añadir producto</span>
+                        </div>
+                    </a>
+                </div>
             </div>
         </section>
     <?php endforeach; ?>

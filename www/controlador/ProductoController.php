@@ -75,4 +75,53 @@ class ProductoController
 
         return BddProducto::updateProducts($datos);
     }
+
+    /**
+     * Procesa el formulario de alta de un producto nuevo,
+     * valida los campos, lo guarda en el CSV y redirige a la carta
+     *
+     * @return string|null Mensaje de error o null si no se está añadiendo un producto
+     */
+    public static function handleAddProduct(): ?string
+    {
+        if (!isset($_POST["add_product"])) {
+            return null;
+        }
+
+        $producto = $_POST["nuevo_producto"] ?? [];
+        if (!is_array($producto)) {
+            return "Datos del producto no válidos";
+        }
+
+        $producto = array_filter($producto, "is_string");
+
+        $category  = trim($producto["category"] ?? "");
+        $name      = trim($producto["name"] ?? "");
+        $price     = trim($producto["price"] ?? "");
+        $image     = trim($producto["image"] ?? "");
+        $alergenos = trim($producto["alergenos"] ?? "");
+
+        if ($name === "" || $category === "") {
+            return "El nombre y la categoría no pueden estar vacíos";
+        }
+
+        if (!is_numeric($price) || (float)$price < 0) {
+            return "El precio debe ser un número válido";
+        }
+
+        $error = BddProducto::addProduct([
+            "category"  => $category,
+            "name"      => $name,
+            "price"     => number_format((float)$price, 2, ".", ""),
+            "image"     => $image,
+            "alergenos" => $alergenos,
+        ]);
+
+        if ($error !== null) {
+            return $error;
+        }
+
+        header("Location: /carta.php");
+        exit;
+    }
 }

@@ -108,4 +108,30 @@ class BddProducto
 
         return null;
     }
+
+    /**
+     * Añade un producto nuevo al final del CSV
+     *
+     * @param array $datos Datos del producto que se va a añadir
+     * @return string|null Mensaje de error o null si se guardó correctamente
+     */
+    public static function addProduct(array $datos): ?string
+    {
+        $file = fopen(self::ruta(), "a");
+        if ($file === false) {
+            return "No se pudo abrir el menú";
+        }
+
+        fputcsv($file, [
+            $datos["category"],
+            $datos["name"],
+            $datos["price"],
+            $datos["image"],
+            $datos["alergenos"],
+        ], "\t", '"', "\\");
+
+        fclose($file);
+
+        return null;
+    }
 }
